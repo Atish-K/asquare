@@ -93,7 +93,7 @@ $$('.field').forEach(canvas => {
   const ctx = canvas.getContext('2d'), host = canvas.parentElement, shape = SHAPES[canvas.dataset.shape];
   const N = canvas.dataset.shape === 'ramp' ? 15 : 10;
   const bump = Array.from({ length: N * N }, () => 0);
-  let W, H, a, ox, oy, visible = true, pointer = null, ripples = [], clock = 0, last = 0;
+  let W, H, a, ox, oy, visible = true, pointer = null, ripples = [], clock = $('.intro') && !document.documentElement.classList.contains('seen') ? -1.2 : 0, last = 0;
 
   const size = () => {
     const d = Math.min(2, devicePixelRatio || 1);

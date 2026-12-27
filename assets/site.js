@@ -67,10 +67,6 @@ if (stage) {
   }, { threshold: .5 }).observe(stage);
 }
 
-// Loops only run while they can be seen.
-const seen = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('play', e.isIntersecting)), { threshold: .2 });
-if (!calm) $$('.art').forEach(a => seen.observe(a));
-
 let paused = calm;
 const motion = $('.motion');
 motion?.addEventListener('click', () => {
@@ -163,41 +159,87 @@ $$('.field').forEach(canvas => {
   requestAnimationFrame(frame);
 });
 
-// Sentence that lights up word by word, and the services rail that travels sideways.
-const say = $('.say p'), rail = $('.rail'), track = $('.track');
+// Phone scenes: .live starts one, and it replays while it stays on screen.
+const sets = $$('.set');
+const count = el => {
+  const to = +el.dataset.to, start = performance.now();
+  const tick = now => {
+    const t = Math.min(1, (now - start) / 1800);
+    el.textContent = Math.round(to * (1 - (1 - t) ** 3)).toLocaleString('en-IN');
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+};
+const timers = new Map();
+const play = (set, on) => {
+  clearInterval(timers.get(set));
+  set.classList.remove('live');
+  if (!on || calm) return;
+  const run = () => {
+    if (paused && set.classList.contains('live')) return;
+    set.classList.remove('live');
+    void set.offsetWidth;
+    set.classList.add('live');
+    $$('.count', set).forEach(count);
+  };
+  run();
+  timers.set(set, setInterval(run, 11000));
+};
+const inView = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting !== e.target.classList.contains('live')) play(e.target, e.isIntersecting);
+}), { threshold: .3 });
+if (!calm) sets.forEach(set => {
+  set.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = set.getBoundingClientRect(), phone = $('.phone', set);
+    phone.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 16 + 'deg');
+    phone.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 10 + 'deg');
+  });
+  set.addEventListener('pointerleave', () => $('.phone', set).removeAttribute('style'));
+});
+
+// Home: a sentence that lights up word by word, then the pinned customer story.
+const say = $('.say p'), story = $('.story');
 if (say && !calm) say.innerHTML = say.textContent.split(' ').map(w => '<span>' + w + '</span>').join(' ');
 const words = say ? $$('span', say) : [];
-const roomy = matchMedia('(min-width: 961px) and (min-height: 600px)');
-let travel = 0;
+const roomy = matchMedia('(min-width: 1180px) and (min-height: 600px)');
+const scenes = $$('.scene'), stops = $$('.stops button');
+let pinned = null, scene = -1;
+const stride = () => innerHeight * .8;
 const onScroll = () => {
   if (words.length) {
     const r = say.getBoundingClientRect(), p = (innerHeight * .85 - r.top) / (r.height + innerHeight * .25);
     words.forEach((w, i) => w.style.setProperty('--o', Math.min(1, Math.max(.16, p * words.length * 1.1 - i)).toFixed(2)));
   }
-  if (travel) track.style.transform = 'translateX(' + -Math.min(travel, Math.max(0, 72 - rail.getBoundingClientRect().top)) + 'px)';
+  if (!pinned) return;
+  const r = story.getBoundingClientRect();
+  const next = r.top > innerHeight * .6 || r.bottom < 72 ? -1 : Math.min(scenes.length - 1, Math.max(0, Math.floor((72 - r.top) / stride())));
+  if (next === scene) return;
+  if (scene >= 0) play($('.set', scenes[scene]), false);
+  scene = next;
+  if (next < 0) return;
+  scenes.forEach((s, i) => s.classList.toggle('on', i === next));
+  stops.forEach((b, i) => i === next ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+  play($('.set', scenes[next]), true);
 };
 const layout = () => {
-  if (rail) {
-    const pin = roomy.matches && !calm;
-    rail.classList.toggle('pinned', pin);
-    track.style.transform = '';
-    travel = pin ? Math.max(0, track.offsetWidth - rail.clientWidth) : 0;
-    rail.style.height = pin ? innerHeight - 72 + travel + 'px' : '';
+  const pin = roomy.matches && !calm;
+  if (pin !== pinned) {
+    pinned = pin;
+    scene = -1;
+    story.classList.toggle('pinned', pin);
+    sets.forEach(s => { play(s, false); pin ? inView.unobserve(s) : inView.observe(s); });
   }
+  story.style.height = pin ? innerHeight - 72 + stride() * scenes.length + 'px' : '';
   onScroll();
 };
-if (say) {
+if (story) {
+  stops.forEach((b, i) => b.addEventListener('click', () =>
+    scrollTo({ top: story.getBoundingClientRect().top + scrollY - 72 + stride() * (i + .3), behavior: 'instant' })));
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', layout);
   layout();
-  document.fonts.ready.then(layout);
-  track.addEventListener('focusin', e => {
-    if (!travel || !e.target.matches(':focus-visible')) return;
-    $('.pin').scrollLeft = 0;
-    const x = Math.min(travel, Math.max(0, e.target.offsetLeft - 48));
-    scrollTo({ top: rail.getBoundingClientRect().top + scrollY - 72 + x, behavior: 'instant' });
-  });
-}
+} else sets.forEach(s => inView.observe(s));
 
 const steps = $('.steps');
 if (steps && !calm) {

@@ -7,16 +7,16 @@
 <meta name="description" content="Asquare is a digital marketing agency that grows both sides of your sales: more of the right visitors, and more of them buying.">
 <meta property="og:title" content="Asquare | Digital marketing agency">
 <meta property="og:description" content="Asquare is a digital marketing agency that grows both sides of your sales: more of the right visitors, and more of them buying.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/site.js" defer></script>
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/redhat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=2">
+<script src="assets/site.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top gold">
+<header class="top dark">
   <div class="wrap">
-    <a class="logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="m1" fill="#2a0a3c" d="M0 16h48v48H0z"/><path fill="#ff5570" d="M48 0h16v16H48z"/><path class="m3" fill="#ffb800" d="M19 24h10l11 32h-9l-2-6H19l-2 6H8zm5 9-3 10h6z"/></svg>Asquare</a>
+    <a class="logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="m1" fill="#08332a" d="M0 16h48v48H0z"/><path fill="#ff6a2b" d="M48 0h16v16H48z"/><path class="m3" fill="#ffb8d2" d="M19 24h10l11 32h-9l-2-6H19l-2 6H8zm5 9-3 10h6z"/></svg>Asquare</a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="services.html">Services</a>
@@ -28,57 +28,48 @@
 </header>
 <main id="main">
 
-<section class="hero gold">
+<section class="hero dark">
+  <canvas class="field" data-shape="ramp" aria-hidden="true"></canvas>
   <div class="wrap">
+    <h1><span><span>Growth has</span></span> <span><span>two sides.</span></span> <span><span>We grow both.</span></span></h1>
+    <p class="lead">Asquare is a digital marketing agency. We bring the right people to your business, then get more of them to buy.</p>
+    <div class="hero-cta"><a class="btn" href="contact.html">Book a call</a><a class="link" href="services.html">See what we do</a></div>
+  </div>
+  <button class="motion" type="button">Pause motion</button>
+</section>
+<section class="say">
+  <div class="wrap"><p>An ad can bring someone to your door. The page, the offer and the follow-up decide whether they come in. We work on all of it.</p></div>
+</section>
+<section class="section pink">
+  <div class="wrap try">
     <div>
-      <h1><span>Growth has two sides.</span> <span>We grow both.</span></h1>
-      <p class="lead">Asquare is a digital marketing agency. We bring the right people to your business, then get more of them to buy.</p>
-      <div class="hero-cta"><a class="btn" href="contact.html">Book a call</a><a class="link" href="services.html">See what we do</a></div>
-    </div>
-    <div class="grow">
-      <div class="stage" aria-hidden="true">
-        <div class="base"><b>200</b><span>orders today</span></div>
-        <div class="gx"></div><div class="gy"></div><div class="gxy"></div>
-        <div class="handle"></div>
-      </div>
+      <h2>Drag the corner. Watch what growing both sides does.</h2>
       <div class="dials">
         <label>Visitors a month<output id="v-out" for="visitors">14,000</output><input type="range" id="visitors" min="100" max="200" value="140"></label>
         <label>Visitors who buy<output id="r-out" for="rate">2.8%</output><input type="range" id="rate" min="100" max="200" value="140"></label>
       </div>
       <p class="result"><strong>392 orders a month, up 96%.</strong> An example starting from 10,000 visitors and 200 orders.</p>
     </div>
+    <div class="stage" aria-hidden="true">
+      <div class="base"><b>200</b><span>orders today</span></div>
+      <div class="gx"></div><div class="gy"></div><div class="gxy"></div>
+      <div class="handle"></div>
+    </div>
   </div>
 </section>
-<section class="section">
-  <div class="wrap offer">
-    <div>
-      <h2>Eight services, two jobs</h2>
-      <p class="lead">Every channel we run either brings people in or helps them say yes. You can start with one.</p>
-      <div class="side"><h3>Bring more of the right people</h3>
-        <ul>
-          <li><a href="services.html#search" data-art="search" class="on">Google Ads</a></li>
-          <li><a href="services.html#social" data-art="social">Meta and Instagram ads</a></li>
-          <li><a href="services.html#seo" data-art="seo">SEO and content</a></li>
-          <li><a href="services.html#market" data-art="market">Amazon and Flipkart</a></li>
-        </ul>
-      </div>
-      <div class="side"><h3>Turn more of them into customers</h3>
-        <ul>
-          <li><a href="services.html#pages" data-art="pages">Landing pages</a></li>
-          <li><a href="services.html#creative" data-art="creative">Ad creative</a></li>
-          <li><a href="services.html#messages" data-art="messages">Email and WhatsApp</a></li>
-          <li><a href="services.html#tracking" data-art="tracking">Tracking and reporting</a></li>
-        </ul>
-      </div>
+<section class="rail">
+  <div class="pin">
+    <div class="wrap head"><h2>Eight services, two jobs</h2><p>Every channel we run either brings people in or helps them say yes. You can start with one.</p></div>
+    <div class="track" tabindex="-1">
+      <a class="card" href="services.html#search"><div class="art" data-for="search" aria-hidden="true" style="background:var(--pink)"><i class="w" style="left:10%;top:12%;width:80%;height:13%"><span class="type" style="left:6%;top:28%;">running shoes for flat feet</span><i class="p" style="left:87%;top:0%;width:13%;height:100%"></i></i><i class="w up" style="left:10%;top:31%;width:80%;height:27%;--i:3"><i class="c" style="left:0%;top:0%;width:3%;height:100%"></i><span style="left:9%;top:14%;font-size:3cqw">Sponsored</span><b style="left:9%;top:34%;font-size:5cqw">Your shop, first in line</b><i class="m" style="left:9%;top:74%;width:70%;height:9%"></i></i><i class="w up" style="left:10%;top:64%;width:80%;height:10%;--i:5"><i class="m" style="left:6%;top:25%;width:44%;height:16%"></i><i class="m" style="left:6%;top:60%;width:70%;height:14%"></i></i><i class="w up" style="left:10%;top:78%;width:80%;height:10%;--i:6"><i class="m" style="left:6%;top:25%;width:44%;height:16%"></i><i class="m" style="left:6%;top:60%;width:70%;height:14%"></i></i></div><div><p class="when">Brings people in</p><h3>Google Ads</h3><p>Show up at the moment someone is looking for what you sell.</p></div></a>
+      <a class="card" href="services.html#social"><div class="art" data-for="social" aria-hidden="true" style="background:var(--leaf)"><i class="p fan3" style="left:28%;top:12%;width:44%;height:68%"></i><i class="m fan2" style="left:28%;top:12%;width:44%;height:68%"></i><i class="w fan1" style="left:28%;top:12%;width:44%;height:68%"><i class="p" style="left:7%;top:4%;width:8%;height:5.5%"></i><span style="left:20%;top:4%;font-size:3.2cqw">your brand</span><i class="k" style="left:0%;top:14%;width:100%;height:58%"><i class="c spin" style="left:22%;top:20%;width:34%;height:40%"></i><i class="p spin2" style="left:46%;top:42%;width:34%;height:40%"></i></i><i class="p press" style="left:8%;top:79%;width:84%;height:15%"><span style="left:27%;top:20%;color:#fff">Shop now</span></i></i><i class="c pop" style="left:63%;top:8%;width:16%;height:11%;--i:5"><b style="left:18%;top:18%;">+1</b></i></div><div><p class="when">Brings people in</p><h3>Meta and Instagram ads</h3><p>Reach people who weren’t searching yet but should know you.</p></div></a>
+      <a class="card" href="services.html#seo"><div class="art" data-for="seo" aria-hidden="true" style="background:var(--mint)"><i class="p rise" style="left:8%;top:78%;width:18%;height:14%;--i:0"><b style="left:20%;top:0%;padding-top:2.5cqw;font-size:9cqw;line-height:1;color:#fff">9</b></i><i class="p rise" style="left:30%;top:60%;width:18%;height:32%;--i:2"><b style="left:20%;top:0%;padding-top:2.5cqw;font-size:9cqw;line-height:1;color:#fff">5</b></i><i class="p rise" style="left:52%;top:38%;width:18%;height:54%;--i:4"><b style="left:20%;top:0%;padding-top:2.5cqw;font-size:9cqw;line-height:1;color:#fff">2</b></i><i class="c rise" style="left:74%;top:14%;width:18%;height:78%;--i:6"><b style="left:20%;top:0%;padding-top:2.5cqw;font-size:9cqw;line-height:1">1</b></i><span style="left:8%;top:8%;font-size:4.4cqw">Search position</span></div><div><p class="when">Brings people in</p><h3>SEO and content</h3><p>Earn the clicks you don’t have to pay for.</p></div></a>
+      <a class="card" href="services.html#market"><div class="art" data-for="market" aria-hidden="true" style="background:var(--orange)"><i class="w pop" style="left:66%;top:8%;width:26%;height:26%;--i:2"><i class="m" style="left:20%;top:18%;width:60%;height:45%"></i><i class="p" style="left:20%;top:74%;width:40%;height:6%"></i></i><i class="w pop" style="left:66%;top:37%;width:26%;height:26%;--i:3"><i class="m" style="left:20%;top:18%;width:60%;height:45%"></i><i class="p" style="left:20%;top:74%;width:40%;height:6%"></i></i><i class="w pop" style="left:8%;top:66%;width:26%;height:26%;--i:2"><i class="m" style="left:20%;top:18%;width:60%;height:45%"></i><i class="p" style="left:20%;top:74%;width:40%;height:6%"></i></i><i class="w pop" style="left:37%;top:66%;width:26%;height:26%;--i:3"><i class="m" style="left:20%;top:18%;width:60%;height:45%"></i><i class="p" style="left:20%;top:74%;width:40%;height:6%"></i></i><i class="w pop" style="left:66%;top:66%;width:26%;height:26%;--i:4"><i class="m" style="left:20%;top:18%;width:60%;height:45%"></i><i class="p" style="left:20%;top:74%;width:40%;height:6%"></i></i><i class="w grow" style="left:8%;top:8%;width:55%;height:55%;--i:5"><i class="k" style="left:12%;top:10%;width:76%;height:56%"></i><i class="p" style="left:36%;top:20%;width:28%;height:46%"></i><i class="c spin" style="left:42%;top:34%;width:16%;height:16%"></i><b style="left:12%;top:72%;font-size:4.6cqw">Best seller</b><i class="p" style="left:12%;top:86%;width:45%;height:4%"></i></i></div><div><p class="when">Brings people in</p><h3>Amazon and Flipkart</h3><p>Marketplaces have their own rules.</p></div></a>
+      <a class="card" href="services.html#pages"><div class="art" data-for="pages" aria-hidden="true" style="background:var(--pink)"><i class="w" style="left:10%;top:14%;width:80%;height:74%"></i><i class="p" style="left:10%;top:14%;width:80%;height:7%"></i><i class="c" style="left:13%;top:16%;width:3%;height:3%"></i><i class="k" style="left:18%;top:16%;width:3%;height:3%"></i><b class="up" style="left:16%;top:29%;font-size:6cqw;line-height:1.1;--i:1">One offer.<br>One button.</b><i class="m up" style="left:16%;top:49%;width:32%;height:2%;--i:2"></i><i class="m up" style="left:16%;top:53%;width:27%;height:2%;--i:3"></i><i class="c press" style="left:16%;top:62%;width:30%;height:11%"><span style="left:24%;top:24%;">Buy now</span></i><i class="m up" style="left:56%;top:29%;width:27%;height:44%;--i:2"><i class="v spin" style="left:24%;top:28%;width:52%;height:44%"></i></i><i class="m" style="left:16%;top:80%;width:67%;height:2%"></i><svg class="cursor" viewBox="0 0 20 20" style="left:36%;top:68%;width:9%;height:9%"><path fill="#08332a" stroke="#fff" stroke-width="1.5" d="M3 2l13 7-6 2-3 6z"/></svg></div><div><p class="when">Helps them buy</p><h3>Landing pages</h3><p>Send ad clicks to a page built for that ad.</p></div></a>
+      <a class="card" href="services.html#creative"><div class="art" data-for="creative" aria-hidden="true" style="background:var(--pine)"><i class="c beat" style="left:8%;top:6%;width:41%;height:40%;--i:0"><span style="left:8%;top:8%;font-size:3.2cqw;color:var(--pine)">0–3 sec</span><b style="left:8%;top:74%;font-size:5.6cqw;color:var(--pine)">Hook</b><i class="p spin" style="left:37%;top:32%;width:26%;height:26%"></i></i><i class="m beat" style="left:51%;top:6%;width:41%;height:40%;--i:1"><span style="left:8%;top:8%;font-size:3.2cqw;color:var(--pine)">3–8 sec</span><b style="left:8%;top:74%;font-size:5.6cqw;color:var(--pine)">Problem</b><i class="p" style="left:18%;top:48%;width:16%;height:18%"></i><i class="v" style="left:42%;top:38%;width:16%;height:28%"></i><i class="p" style="left:66%;top:26%;width:16%;height:40%"></i></i><i class="k beat" style="left:8%;top:48%;width:41%;height:40%;--i:2"><span style="left:8%;top:8%;font-size:3.2cqw;color:var(--pine)">8–20 sec</span><b style="left:8%;top:74%;font-size:5.6cqw;color:var(--pine)">Demo</b><i class="v" style="left:26%;top:24%;width:48%;height:44%"></i><i class="c spin" style="left:39%;top:36%;width:22%;height:20%"></i></i><i class="w beat" style="left:51%;top:48%;width:41%;height:40%;--i:3"><span style="left:8%;top:8%;font-size:3.2cqw;color:var(--pine)">20–25 sec</span><b style="left:8%;top:74%;font-size:5.6cqw;color:var(--pine)">Offer</b><i class="c" style="left:20%;top:34%;width:60%;height:27%"></i></i><i class="v" style="left:8%;top:91%;width:84%;height:2.5%"><i class="c reel" style="left:0%;top:0%;width:100%;height:100%"></i></i></div><div><p class="when">Helps them buy</p><h3>Ad creative</h3><p>Most people decide in the first three seconds.</p></div></a>
+      <a class="card" href="services.html#messages"><div class="art" data-for="messages" aria-hidden="true" style="background:var(--mint)"><i class="w pop" style="left:8%;top:10%;width:62%;height:19%;--i:0"><span style="left:7%;top:18%;">You left something in<br>your bag. Still want it?</span></i><i class="p pop" style="left:46%;top:34%;width:46%;height:13%;--i:3"><span style="left:9%;top:28%;color:#fff">Yes! Is it in stock?</span></i><i class="w pop" style="left:8%;top:52%;width:62%;height:19%;--i:6"><span style="left:7%;top:18%;">It is. Here’s your link,<br>your size is saved.</span></i><i class="c pop" style="left:46%;top:76%;width:46%;height:13%;--i:9"><b style="left:9%;top:28%;">Order placed</b></i></div><div><p class="when">Helps them buy</p><h3>Email and WhatsApp</h3><p>Follow up with people who nearly bought, and bring back people who already did.</p></div></a>
+      <a class="card" href="services.html#tracking"><div class="art" data-for="tracking" aria-hidden="true" style="background:var(--leaf)"><i class="m nest" style="left:8%;top:8%;width:84%;height:84%;--i:0"></i><i class="k nest" style="left:8%;top:56%;width:36%;height:36%;--i:2"></i><i class="c nest" style="left:8%;top:80%;width:12%;height:12%;--i:4"></i><b style="left:12%;top:12%;font-size:5cqw">10,000 visits</b><b style="left:11%;top:59%;font-size:4.2cqw">1,840 carts</b><b style="left:22%;top:83.5%;font-size:4cqw">200 orders</b></div><div><p class="when">Helps them buy</p><h3>Tracking and reporting</h3><p>If the numbers are wrong, every decision after them is wrong too.</p></div></a>
     </div>
-    <div class="preview"><div class="art on" data-for="search" aria-hidden="true" style=""><i class="w" style="left:10%;top:12%;width:80%;height:13%"></i><span style="left:15%;top:16%;">running shoes for flat feet</span><i class="p" style="left:80%;top:12%;width:10%;height:13%"></i><i class="w" style="left:10%;top:31%;width:80%;height:27%"></i><i class="c" style="left:10%;top:31%;width:2.5%;height:27%"></i><span style="left:17%;top:35%;font-size:3cqw">Sponsored</span><b style="left:17%;top:40.5%;font-size:5cqw">Your shop, first in line</b><i class="l" style="left:17%;top:50%;width:60%;height:2.5%"></i><i class="w" style="left:10%;top:64%;width:80%;height:10%"></i><i class="l" style="left:15%;top:66.5%;width:34%;height:2%"></i><i class="l" style="left:15%;top:70%;width:55%;height:1.6%"></i><i class="w" style="left:10%;top:78%;width:80%;height:10%"></i><i class="l" style="left:15%;top:80.5%;width:34%;height:2%"></i><i class="l" style="left:15%;top:84%;width:55%;height:1.6%"></i></div>
-<div class="art" data-for="social" aria-hidden="true" style="background:var(--violet)"><i class="p" style="left:44%;top:10%;width:44%;height:62%"></i><i class="l" style="left:30%;top:18%;width:44%;height:62%"></i><i class="w" style="left:14%;top:26%;width:46%;height:64%"></i><i class="g" style="left:14%;top:34%;width:46%;height:36%"></i><i class="c" style="left:26%;top:42%;width:20%;height:20%"></i><i class="p" style="left:34%;top:50%;width:20%;height:20%"></i><i class="p" style="left:18%;top:28.5%;width:3.5%;height:3.5%"></i><span style="left:24%;top:28.4%;font-size:3.2cqw">your brand</span><i class="p" style="left:18%;top:75%;width:38%;height:10%"></i><span style="left:27%;top:77.8%;color:#fff">Shop now</span></div>
-<div class="art" data-for="seo" aria-hidden="true" style="background:var(--lilac)"><i class="p" style="left:8%;top:78%;width:18%;height:14%"></i><b style="left:11.5%;top:80.5%;font-size:9cqw;color:#fff">9</b><i class="p" style="left:30%;top:60%;width:18%;height:32%"></i><b style="left:33.5%;top:62.5%;font-size:9cqw;color:#fff">5</b><i class="p" style="left:52%;top:38%;width:18%;height:54%"></i><b style="left:55.5%;top:40.5%;font-size:9cqw;color:#fff">2</b><i class="c" style="left:74%;top:14%;width:18%;height:78%"></i><b style="left:77.5%;top:16.5%;font-size:9cqw;">1</b><span style="left:8%;top:8%;font-size:4.4cqw">Search position</span></div>
-<div class="art" data-for="market" aria-hidden="true" style="background:var(--coral)"><i class="w" style="left:66%;top:8%;width:26%;height:26%"><i class="l" style="left:20%;top:18%;width:60%;height:45%"></i><i class="p" style="left:20%;top:74%;width:40%;height:6%"></i></i><i class="w" style="left:66%;top:37%;width:26%;height:26%"><i class="l" style="left:20%;top:18%;width:60%;height:45%"></i><i class="p" style="left:20%;top:74%;width:40%;height:6%"></i></i><i class="w" style="left:8%;top:66%;width:26%;height:26%"><i class="l" style="left:20%;top:18%;width:60%;height:45%"></i><i class="p" style="left:20%;top:74%;width:40%;height:6%"></i></i><i class="w" style="left:37%;top:66%;width:26%;height:26%"><i class="l" style="left:20%;top:18%;width:60%;height:45%"></i><i class="p" style="left:20%;top:74%;width:40%;height:6%"></i></i><i class="w" style="left:66%;top:66%;width:26%;height:26%"><i class="l" style="left:20%;top:18%;width:60%;height:45%"></i><i class="p" style="left:20%;top:74%;width:40%;height:6%"></i></i><i class="w" style="left:8%;top:8%;width:55%;height:55%"><i class="g" style="left:12%;top:10%;width:76%;height:56%"></i><i class="p" style="left:36%;top:20%;width:28%;height:46%"></i><i class="c" style="left:42%;top:34%;width:16%;height:16%"></i><b style="left:12%;top:72%;font-size:4.6cqw">Best seller</b><i class="p" style="left:12%;top:86%;width:45%;height:4%"></i></i></div>
-<div class="art" data-for="pages" aria-hidden="true" style=""><i class="w" style="left:10%;top:14%;width:80%;height:74%"></i><i class="p" style="left:10%;top:14%;width:80%;height:7%"></i><i class="c" style="left:13%;top:16%;width:3%;height:3%"></i><i class="g" style="left:18%;top:16%;width:3%;height:3%"></i><b style="left:16%;top:29%;font-size:5.6cqw;line-height:1.1">One offer.<br>One button.</b><i class="l" style="left:16%;top:49%;width:32%;height:2%"></i><i class="l" style="left:16%;top:53%;width:27%;height:2%"></i><i class="c" style="left:16%;top:62%;width:30%;height:11%"></i><span style="left:21.5%;top:65.2%;">Buy now</span><i class="l" style="left:56%;top:29%;width:27%;height:44%"></i><i class="v" style="left:63%;top:40%;width:20%;height:33%"></i><i class="l" style="left:16%;top:80%;width:67%;height:2%"></i></div>
-<div class="art" data-for="creative" aria-hidden="true" style="background:var(--plum)"><i class="c" style="left:8%;top:8%;width:41%;height:41%"></i><span style="left:11.5%;top:11.5%;font-size:3.2cqw;color:var(--plum)">0–3 sec</span><b style="left:11.5%;top:39%;font-size:5.6cqw;color:var(--plum)">Hook</b><i class="p" style="left:24%;top:21%;width:10%;height:10%"></i><i class="l" style="left:51%;top:8%;width:41%;height:41%"></i><span style="left:54.5%;top:11.5%;font-size:3.2cqw;color:var(--plum)">3–8 sec</span><b style="left:54.5%;top:39%;font-size:5.6cqw;color:var(--plum)">Problem</b><i class="p" style="left:57%;top:28%;width:8%;height:8%"></i><i class="v" style="left:67%;top:24%;width:8%;height:12%"></i><i class="p" style="left:77%;top:19%;width:8%;height:17%"></i><i class="g" style="left:8%;top:51%;width:41%;height:41%"></i><span style="left:11.5%;top:54.5%;font-size:3.2cqw;color:var(--plum)">8–20 sec</span><b style="left:11.5%;top:82%;font-size:5.6cqw;color:var(--plum)">Demo</b><i class="v" style="left:18%;top:61%;width:20%;height:18%"></i><i class="c" style="left:23%;top:66%;width:10%;height:8%"></i><i class="w" style="left:51%;top:51%;width:41%;height:41%"></i><span style="left:54.5%;top:54.5%;font-size:3.2cqw;color:var(--plum)">20–25 sec</span><b style="left:54.5%;top:82%;font-size:5.6cqw;color:var(--plum)">Offer</b><i class="c" style="left:59%;top:65%;width:25%;height:11%"></i></div>
-<div class="art" data-for="messages" aria-hidden="true" style="background:var(--lilac)"><i class="w" style="left:8%;top:10%;width:62%;height:19%"></i><span style="left:12%;top:13.5%;">You left something in<br>your bag. Still want it?</span><i class="p" style="left:46%;top:34%;width:46%;height:13%"></i><span style="left:50%;top:38%;color:#fff">Yes! Is it in stock?</span><i class="w" style="left:8%;top:52%;width:62%;height:19%"></i><span style="left:12%;top:55.5%;">It is. Here’s your link,<br>your size is saved.</span><i class="c" style="left:46%;top:76%;width:46%;height:13%"></i><b style="left:50%;top:80%;">Order placed</b></div>
-<div class="art" data-for="tracking" aria-hidden="true" style="background:var(--violet)"><i class="l" style="left:8%;top:8%;width:84%;height:84%"></i><b style="left:12%;top:12%;font-size:5cqw">10,000 visits</b><i class="g" style="left:8%;top:56%;width:36%;height:36%"></i><b style="left:11%;top:59%;font-size:4.2cqw">1,840 carts</b><i class="c" style="left:8%;top:80%;width:12%;height:12%"></i><b style="left:22%;top:83.5%;font-size:4cqw">200 orders</b></div></div>
   </div>
 </section>
 <section class="section dark">
@@ -104,13 +95,13 @@
     </ol>
   </div>
 </section>
-<section class="section lilac">
+<section class="section mint">
   <div class="wrap">
     <div class="head"><h2>See how we’d market a business like yours</h2><a class="link" href="playbooks.html">All six playbooks</a></div>
     <div class="plays">
-      <a class="gold" href="playbooks.html#d2c"><h3>Online brands selling direct</h3><p>Start with the second order, because it decides how much you can spend to win the first.</p></a>
+      <a class="k" href="playbooks.html#d2c"><h3>Online brands selling direct</h3><p>Start with the second order, because it decides how much you can spend to win the first.</p></a>
       <a class="v" href="playbooks.html#clinic"><h3>Clinics and hospitals</h3><p>Be easy to find nearby, and easy to book.</p></a>
-      <a class="coral" href="playbooks.html#education"><h3>Schools and courses</h3><p>Reply to enquiries while they’re still interested.</p></a>
+      <a class="c" href="playbooks.html#education"><h3>Schools and courses</h3><p>Reply to enquiries while they’re still interested.</p></a>
     </div>
   </div>
 </section>
@@ -123,7 +114,7 @@
     </div>
   </div>
 </section>
-<section class="section gold close">
+<section class="section mint close">
   <div class="wrap">
     <div>
       <h2>Tell us which side is stuck.</h2>
@@ -136,7 +127,7 @@
 <footer class="foot dark">
   <div class="wrap">
     <div>
-      <div><a class="logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="m1" fill="#2a0a3c" d="M0 16h48v48H0z"/><path fill="#ff5570" d="M48 0h16v16H48z"/><path class="m3" fill="#ffb800" d="M19 24h10l11 32h-9l-2-6H19l-2 6H8zm5 9-3 10h6z"/></svg>Asquare</a><p>A digital marketing agency for businesses that want more customers, not just more clicks.</p></div>
+      <div><a class="logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="m1" fill="#08332a" d="M0 16h48v48H0z"/><path fill="#ff6a2b" d="M48 0h16v16H48z"/><path class="m3" fill="#ffb8d2" d="M19 24h10l11 32h-9l-2-6H19l-2 6H8zm5 9-3 10h6z"/></svg>Asquare</a><p>A digital marketing agency for businesses that want more customers, not just more clicks.</p></div>
       <nav aria-label="Footer">
         <a href="services.html">Services</a>
         <a href="playbooks.html">Playbooks</a>

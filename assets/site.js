@@ -18,7 +18,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
 });
 
-// Hero: a square whose sides are visitors and conversion rate, and whose area is orders.
+// A square whose sides are visitors and conversion rate, and whose area is orders.
 const stage = $('.stage');
 if (stage) {
   const visitors = $('#visitors'), rate = $('#rate'), handle = $('.handle');
@@ -51,8 +51,10 @@ if (stage) {
     const r = stage.getBoundingClientRect(), side = v => Math.min(2, Math.max(1, v * 2));
     draw(side((e.clientX - r.left) / r.width), side((r.bottom - e.clientY) / r.height));
   });
-  if (calm) draw(1.4, 1.4);
-  else {
+  draw(calm ? 1.4 : 1, calm ? 1.4 : 1);
+  if (!calm) new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
     const ease = t => 1 - (1 - Math.min(1, Math.max(0, t))) ** 4;
     let start;
     const tick = now => {
@@ -61,18 +63,141 @@ if (stage) {
       draw(1 + .4 * ease((t - 300) / 800), 1 + .4 * ease((t - 900) / 900));
       if (t < 1800) intro = requestAnimationFrame(tick);
     };
-    draw(1, 1);
     intro = requestAnimationFrame(tick);
-  }
+  }, { threshold: .5 }).observe(stage);
 }
 
-// Home: pointing at a service swaps the artwork beside the list.
-const links = $$('[data-art]');
-links.forEach(a => ['mouseenter', 'focus'].forEach(ev => a.addEventListener(ev, () => {
-  if (a.classList.contains('on')) return;
-  links.forEach(l => l.classList.toggle('on', l === a));
-  $$('.preview .art').forEach(p => p.classList.toggle('on', p.dataset.for === a.dataset.art));
-})));
+// Loops only run while they can be seen.
+const seen = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('play', e.isIntersecting)), { threshold: .2 });
+if (!calm) $$('.art').forEach(a => seen.observe(a));
+
+let paused = calm;
+const motion = $('.motion');
+motion?.addEventListener('click', () => {
+  paused = !paused;
+  document.documentElement.classList.toggle('still', paused);
+  motion.textContent = paused ? 'Play motion' : 'Pause motion';
+});
+
+// Block field: an isometric grid whose heights follow a shape, a slow wave and the pointer.
+const SHAPES = {
+  ramp: (i, j, n) => Math.max(0, (i - j) / n + .35) ** 1.7 * 5.2,
+  steps: (i, j, n) => Math.floor((i / n) * 4) * 1.1,
+  wave: (i, j) => 1.6 + Math.sin(i * .75) * Math.cos(j * .6) * 1.5,
+  peak: (i, j, n) => Math.max(0, 5 - Math.max(Math.abs(i - n / 2 + .5), Math.abs(j - n / 2 + .5)) * .95),
+};
+const STOPS = [[27, 122, 90], [92, 184, 148], [211, 241, 226], [255, 184, 210], [255, 106, 43]];
+const RAMP = Array.from({ length: 64 }, (_, k) => {
+  const p = (k / 63) * (STOPS.length - 1), q = Math.min(STOPS.length - 2, Math.floor(p)), f = p - q;
+  const rgb = STOPS[q].map((v, c) => v + (STOPS[q + 1][c] - v) * f);
+  return [1, .74, .52].map(m => 'rgb(' + rgb.map(v => Math.round(v * m)).join() + ')');
+});
+
+$$('.field').forEach(canvas => {
+  const ctx = canvas.getContext('2d'), host = canvas.parentElement, shape = SHAPES[canvas.dataset.shape];
+  const N = canvas.dataset.shape === 'ramp' ? 15 : 10;
+  const bump = Array.from({ length: N * N }, () => 0);
+  let W, H, a, ox, oy, visible = true, pointer = null, ripples = [], clock = 0, last = 0;
+
+  const size = () => {
+    const d = Math.min(2, devicePixelRatio || 1);
+    W = host.clientWidth; H = host.clientHeight;
+    canvas.width = W * d; canvas.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    const wide = W > 960;
+    a = wide ? Math.min(W * .56, H * 1.25) / (2 * N) : Math.min(W * .94, 560) / (2 * N);
+    ox = wide ? W * (N === 15 ? .7 : .77) : W / 2;
+    oy = wide ? H * .6 - N * a * .5 : H - N * a - a * 2.2;
+  };
+  const face = (fill, pts) => {
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    pts.forEach(([x, y]) => ctx.lineTo(x, y));
+    ctx.fill();
+  };
+  const paint = () => {
+    ctx.clearRect(0, 0, W, H);
+    const b = a / 2, g = .9;
+    for (let s = 0; s < 2 * N - 1; s++) for (let i = Math.max(0, s - N + 1); i <= Math.min(s, N - 1); i++) {
+      const j = s - i, k = i * N + j;
+      let target = 0;
+      if (pointer) target = 2.6 * Math.exp(-((i - pointer[0]) ** 2 + (j - pointer[1]) ** 2) / 5);
+      bump[k] += (target - bump[k]) * .1;
+      const enter = calm ? 1 : 1 - (1 - Math.min(1, Math.max(0, (clock - .15 - s * .045) / .9))) ** 4;
+      let h = shape(i, j, N) + .55 * (1 + Math.sin(clock * 1.1 + i * .55 - j * .4)) + bump[k];
+      for (const r of ripples) {
+        const t = clock - r.t, d = Math.hypot(i - r.i, j - r.j);
+        h += 2.4 * Math.exp(-((d - t * 9) ** 2) / 2) * Math.max(0, 1 - t / 1.8);
+      }
+      h = .25 + h * enter;
+      const tone = RAMP[Math.min(63, Math.max(0, Math.round(h / 7.2 * 63)))];
+      const x = ox + (i - j) * a, y = oy + (i + j + 1) * b, z = h * a * .95, A = a * g, B = b * g;
+      face(tone[1], [[x - A, y - z], [x, y + B - z], [x, y + B], [x - A, y]]);
+      face(tone[2], [[x + A, y - z], [x, y + B - z], [x, y + B], [x + A, y]]);
+      face(tone[0], [[x, y - B - z], [x + A, y - z], [x, y + B - z], [x - A, y - z]]);
+    }
+  };
+  const cell = e => {
+    const r = canvas.getBoundingClientRect();
+    const u = (e.clientX - r.left - ox) / a, v = (e.clientY - r.top - oy + a * 1.5) / (a / 2) - 1;
+    return [(u + v) / 2, (v - u) / 2];
+  };
+  const frame = now => {
+    const dt = Math.min(.05, (now - last) / 1000);
+    last = now;
+    if (visible && !paused) {
+      clock += dt;
+      ripples = ripples.filter(r => clock - r.t < 1.8);
+      paint();
+    }
+    requestAnimationFrame(frame);
+  };
+  size();
+  paint();
+  new ResizeObserver(() => { size(); paint(); }).observe(host);
+  if (calm) return;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
+  host.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') pointer = cell(e); });
+  host.addEventListener('pointerleave', () => { pointer = null; });
+  host.addEventListener('pointerdown', e => { const [i, j] = cell(e); ripples.push({ i, j, t: clock }); });
+  requestAnimationFrame(frame);
+});
+
+// Sentence that lights up word by word, and the services rail that travels sideways.
+const say = $('.say p'), rail = $('.rail'), track = $('.track');
+if (say && !calm) say.innerHTML = say.textContent.split(' ').map(w => '<span>' + w + '</span>').join(' ');
+const words = say ? $$('span', say) : [];
+const roomy = matchMedia('(min-width: 961px) and (min-height: 600px)');
+let travel = 0;
+const onScroll = () => {
+  if (words.length) {
+    const r = say.getBoundingClientRect(), p = (innerHeight * .85 - r.top) / (r.height + innerHeight * .25);
+    words.forEach((w, i) => w.style.setProperty('--o', Math.min(1, Math.max(.16, p * words.length * 1.1 - i)).toFixed(2)));
+  }
+  if (travel) track.style.transform = 'translateX(' + -Math.min(travel, Math.max(0, 72 - rail.getBoundingClientRect().top)) + 'px)';
+};
+const layout = () => {
+  if (rail) {
+    const pin = roomy.matches && !calm;
+    rail.classList.toggle('pinned', pin);
+    track.style.transform = '';
+    travel = pin ? Math.max(0, track.offsetWidth - rail.clientWidth) : 0;
+    rail.style.height = pin ? innerHeight - 72 + travel + 'px' : '';
+  }
+  onScroll();
+};
+if (say) {
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', layout);
+  layout();
+  document.fonts.ready.then(layout);
+  track.addEventListener('focusin', e => {
+    if (!travel || !e.target.matches(':focus-visible')) return;
+    $('.pin').scrollLeft = 0;
+    const x = Math.min(travel, Math.max(0, e.target.offsetLeft - 48));
+    scrollTo({ top: rail.getBoundingClientRect().top + scrollY - 72 + x, behavior: 'instant' });
+  });
+}
 
 const steps = $('.steps');
 if (steps && !calm) {
